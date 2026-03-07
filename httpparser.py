@@ -1,25 +1,3 @@
-# Request format
-# METHOD URL VERSION
-# h1: val1
-# h2: val2
-# 
-# body
-
-# Example 1
-# GET /index.html HTTP/1.1
-# Host: www.example.com
-# User-Agent: Mozilla/5.0
-# Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
-# Accept-Language: en-US,en;q=0.5
-# Connection: keep-alive
-
-# Example 2 
-# POST /submit_form HTTP/1.1
-# Host: www.example.com
-# Content-Type: application/x-www-form-urlencoded
-# Content-Length: 32
-
-# name=FirstName+LastName&email=test@example.com
 class IncompleteMessageError(Exception):
     """
     Raised when parser determines that the data buffer does not 
@@ -50,7 +28,7 @@ class HTTPMessage:
         return (
             f"HTTPMessage(method={self.method!r}, url={self.url!r}), \n"
             f"version{self.version}, headers={self.headers}, \n"
-            f"body={snippet!r}{"..." if len(snippet) > 0 else ""}"
+            f"body={snippet!r}{"..." if len(snippet) > 100 else ""}"
         )
 
 
